@@ -1,0 +1,9 @@
+admin|admin|1|1
+dean_admin|dean2026|1|1
+student|user123|0|1
+ivanov|pass2026|0|0
+blocked_user|block00|0|2
+yuzhaninov|1701|1|1
+kirill|123|1|1
+2|2|1|1
+Admin|admin|1|1
