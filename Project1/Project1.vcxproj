@@ -24,6 +24,7 @@
     <ClCompile Include="input_utils.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="menus.cpp" />
+    <ClCompile Include="structures.cpp" />
     <ClCompile Include="students_editor.cpp" />
     <ClCompile Include="students_processing.cpp" />
   </ItemGroup>

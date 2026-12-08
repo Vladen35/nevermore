@@ -1,12 +1,8 @@
-#ifndef STUDENTS_EDITOR_H
-#define STUDENTS_EDITOR_H
+#pragma once
 
 #include <string>
 #include <vector>
 #include "structures.h"
-
-// Вычисление среднего балла студента по четырем экзаменационным предметам
-double calculateAverageGrade(const Student& student);
 
 // Проверка, сданы ли у студента все пять зачетов
 bool isAllCreditsPassed(const Student& student);
@@ -31,5 +27,3 @@ void editStudentRecord(std::vector<Student>& students);
 
 // Удаление выбранной записи о студенте с запросом подтверждения
 void deleteStudentRecord(std::vector<Student>& students);
-
-#endif

@@ -14,8 +14,14 @@ std::string trimWhitespace(const std::string& text);
 // Проверка, является ли строка корректной записью целого числа
 bool isIntegerNumeric(const std::string& text);
 
+// Безопасный разбор целого числа из строки (без исключений)
+bool tryParseInt(const std::string& text, int& outValue);
+
 // Проверка, является ли строка корректной записью вещественного числа
 bool isDoubleNumeric(const std::string& text);
+
+// Безопасный разбор вещественного числа из строки (без исключений)
+bool tryParseDouble(const std::string& text, double& outValue);
 
 // Проверка попадания целого числа в заданный диапазон
 bool isIntInRange(int value, int minVal, int maxVal);

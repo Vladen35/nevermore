@@ -1,5 +1,4 @@
-#ifndef STUDENTS_PROCESSING_H
-#define STUDENTS_PROCESSING_H
+#pragma once
 
 #include <vector>
 #include <string>
@@ -37,5 +36,3 @@ void sortStudentsByAverageDesc(const std::vector<Student>& students);
 
 // Сортировка и вывод списка студентов по возрастанию среднего балла
 void sortStudentsByAverageAsc(const std::vector<Student>& students);
-
-#endif

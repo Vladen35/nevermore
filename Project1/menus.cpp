@@ -9,46 +9,58 @@
 
 void runSearchMenu(const std::vector<Student>& students) {
     if (students.empty()) {
-        std::cout << ERR_EMPTY_STUDENTS_LIST << NEWLINE_STR;
+        std::cout << ERR_EMPTY_STUDENTS_LIST << std::endl;
         return;
     }
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_SEARCH_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_FOUR);
-        if (choice == MENU_ITEM_ONE) {
-            findStudentsByName(students);
-        } else if (choice == MENU_ITEM_TWO) {
-            findStudentsByGroup(students);
-        } else if (choice == MENU_ITEM_THREE) {
-            findStudentsByStudyForm(students);
-        } else if (choice == MENU_ITEM_FOUR) {
-            findStudentsByMinAverage(students);
-        } else {
-            flagExit = true;
+        std::cout << MENU_SEARCH_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 4);
+        switch (choice) {
+            case 1:
+                findStudentsByName(students);
+                break;
+            case 2:
+                findStudentsByGroup(students);
+                break;
+            case 3:
+                findStudentsByStudyForm(students);
+                break;
+            case 4:
+                findStudentsByMinAverage(students);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }
 
 void runSortMenu(const std::vector<Student>& students) {
     if (students.empty()) {
-        std::cout << ERR_EMPTY_STUDENTS_LIST << NEWLINE_STR;
+        std::cout << ERR_EMPTY_STUDENTS_LIST << std::endl;
         return;
     }
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_SORT_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_FOUR);
-        if (choice == MENU_ITEM_ONE) {
-            sortStudentsByName(students);
-        } else if (choice == MENU_ITEM_TWO) {
-            sortStudentsByGroup(students);
-        } else if (choice == MENU_ITEM_THREE) {
-            sortStudentsByAverageDesc(students);
-        } else if (choice == MENU_ITEM_FOUR) {
-            sortStudentsByAverageAsc(students);
-        } else {
-            flagExit = true;
+        std::cout << MENU_SORT_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 4);
+        switch (choice) {
+            case 1:
+                sortStudentsByName(students);
+                break;
+            case 2:
+                sortStudentsByGroup(students);
+                break;
+            case 3:
+                sortStudentsByAverageDesc(students);
+                break;
+            case 4:
+                sortStudentsByAverageAsc(students);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }
@@ -56,20 +68,27 @@ void runSortMenu(const std::vector<Student>& students) {
 void runAdminAccountsMenu(std::vector<Account>& accounts, const std::string& currentAdminLogin) {
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_ADMIN_ACCOUNTS_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_FIVE);
-        if (choice == MENU_ITEM_ONE) {
-            printAccountsTable(accounts);
-        } else if (choice == MENU_ITEM_TWO) {
-            addAccountByAdmin(accounts);
-        } else if (choice == MENU_ITEM_THREE) {
-            editAccountByAdmin(accounts, currentAdminLogin);
-        } else if (choice == MENU_ITEM_FOUR) {
-            deleteAccountByAdmin(accounts, currentAdminLogin);
-        } else if (choice == MENU_ITEM_FIVE) {
-            changeAccountStatusByAdmin(accounts, currentAdminLogin);
-        } else {
-            flagExit = true;
+        std::cout << MENU_ADMIN_ACCOUNTS_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 5);
+        switch (choice) {
+            case 1:
+                printAccountsTable(accounts);
+                break;
+            case 2:
+                addAccountByAdmin(accounts);
+                break;
+            case 3:
+                editAccountByAdmin(accounts, currentAdminLogin);
+                break;
+            case 4:
+                deleteAccountByAdmin(accounts, currentAdminLogin);
+                break;
+            case 5:
+                changeAccountStatusByAdmin(accounts, currentAdminLogin);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }
@@ -77,18 +96,24 @@ void runAdminAccountsMenu(std::vector<Account>& accounts, const std::string& cur
 void runAdminEditMenu(std::vector<Student>& students) {
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_ADMIN_EDIT_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_FOUR);
-        if (choice == MENU_ITEM_ONE) {
-            printStudentsTable(students, MSG_STUDENTS_LIST_TITLE);
-        } else if (choice == MENU_ITEM_TWO) {
-            addStudentRecord(students);
-        } else if (choice == MENU_ITEM_THREE) {
-            editStudentRecord(students);
-        } else if (choice == MENU_ITEM_FOUR) {
-            deleteStudentRecord(students);
-        } else {
-            flagExit = true;
+        std::cout << MENU_ADMIN_EDIT_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 4);
+        switch (choice) {
+            case 1:
+                printStudentsTable(students, MSG_STUDENTS_LIST_TITLE);
+                break;
+            case 2:
+                addStudentRecord(students);
+                break;
+            case 3:
+                editStudentRecord(students);
+                break;
+            case 4:
+                deleteStudentRecord(students);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }
@@ -96,16 +121,21 @@ void runAdminEditMenu(std::vector<Student>& students) {
 void runAdminProcessMenu(const std::vector<Student>& students) {
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_ADMIN_PROCESS_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_THREE);
-        if (choice == MENU_ITEM_ONE) {
-            executeScholarshipCalculation(students);
-        } else if (choice == MENU_ITEM_TWO) {
-            runSearchMenu(students);
-        } else if (choice == MENU_ITEM_THREE) {
-            runSortMenu(students);
-        } else {
-            flagExit = true;
+        std::cout << MENU_ADMIN_PROCESS_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 3);
+        switch (choice) {
+            case 1:
+                executeScholarshipCalculation(students);
+                break;
+            case 2:
+                runSearchMenu(students);
+                break;
+            case 3:
+                runSortMenu(students);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }
@@ -113,14 +143,18 @@ void runAdminProcessMenu(const std::vector<Student>& students) {
 void runAdminDataMenu(std::vector<Student>& students) {
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_ADMIN_DATA_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_TWO);
-        if (choice == MENU_ITEM_ONE) {
-            runAdminEditMenu(students);
-        } else if (choice == MENU_ITEM_TWO) {
-            runAdminProcessMenu(students);
-        } else {
-            flagExit = true;
+        std::cout << MENU_ADMIN_DATA_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 2);
+        switch (choice) {
+            case 1:
+                runAdminEditMenu(students);
+                break;
+            case 2:
+                runAdminProcessMenu(students);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }
@@ -129,14 +163,18 @@ void runAdminModule(std::vector<Account>& accounts, std::vector<Student>& studen
                     const std::string& currentAdminLogin) {
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_ADMIN_MAIN_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_TWO);
-        if (choice == MENU_ITEM_ONE) {
-            runAdminAccountsMenu(accounts, currentAdminLogin);
-        } else if (choice == MENU_ITEM_TWO) {
-            runAdminDataMenu(students);
-        } else {
-            flagExit = true;
+        std::cout << MENU_ADMIN_MAIN_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 2);
+        switch (choice) {
+            case 1:
+                runAdminAccountsMenu(accounts, currentAdminLogin);
+                break;
+            case 2:
+                runAdminDataMenu(students);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }
@@ -144,18 +182,24 @@ void runAdminModule(std::vector<Account>& accounts, std::vector<Student>& studen
 void runUserModule(const std::vector<Student>& students) {
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_USER_MAIN_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_FOUR);
-        if (choice == MENU_ITEM_ONE) {
-            printStudentsTable(students, MSG_STUDENTS_LIST_TITLE);
-        } else if (choice == MENU_ITEM_TWO) {
-            executeScholarshipCalculation(students);
-        } else if (choice == MENU_ITEM_THREE) {
-            runSearchMenu(students);
-        } else if (choice == MENU_ITEM_FOUR) {
-            runSortMenu(students);
-        } else {
-            flagExit = true;
+        std::cout << MENU_USER_MAIN_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 4);
+        switch (choice) {
+            case 1:
+                printStudentsTable(students, MSG_STUDENTS_LIST_TITLE);
+                break;
+            case 2:
+                executeScholarshipCalculation(students);
+                break;
+            case 3:
+                runSearchMenu(students);
+                break;
+            case 4:
+                runSortMenu(students);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }
@@ -163,8 +207,8 @@ void runUserModule(const std::vector<Student>& students) {
 // Переход в модуль администратора или пользователя после успешной авторизации
 static void dispatchAuthorizedSession(std::vector<Account>& accounts,
                                       std::vector<Student>& students, int accountIndex) {
-    std::string activeLogin = accounts[accountIndex].login;
-    if (accounts[accountIndex].role == ROLE_ADMIN) {
+    std::string activeLogin = accounts[accountIndex].getLogin();
+    if (accounts[accountIndex].isAdmin()) {
         runAdminModule(accounts, students, activeLogin);
     } else {
         runUserModule(students);
@@ -174,17 +218,22 @@ static void dispatchAuthorizedSession(std::vector<Account>& accounts,
 void runAuthorizationLoop(std::vector<Account>& accounts, std::vector<Student>& students) {
     bool flagExit = false;
     while (!flagExit) {
-        std::cout << MENU_AUTH_TEXT << NEWLINE_STR;
-        int choice = inputIntInRange(PROMPT_MENU_CHOICE, MENU_EXIT, MENU_ITEM_TWO);
-        if (choice == MENU_ITEM_ONE) {
-            int loggedIndex = authenticateUser(accounts);
-            if (loggedIndex != NOT_FOUND_INDEX) {
-                dispatchAuthorizedSession(accounts, students, loggedIndex);
+        std::cout << MENU_AUTH_TEXT << std::endl;
+        int choice = inputIntInRange(PROMPT_MENU_CHOICE, 0, 2);
+        switch (choice) {
+            case 1: {
+                int loggedIndex = authenticateUser(accounts);
+                if (loggedIndex != NOT_FOUND_INDEX) {
+                    dispatchAuthorizedSession(accounts, students, loggedIndex);
+                }
+                break;
             }
-        } else if (choice == MENU_ITEM_TWO) {
-            registerNewUser(accounts);
-        } else {
-            flagExit = true;
+            case 2:
+                registerNewUser(accounts);
+                break;
+            default:
+                flagExit = true;
+                break;
         }
     }
 }

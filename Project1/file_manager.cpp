@@ -3,14 +3,14 @@
 #include "input_utils.h"
 
 #include <fstream>
-#include <sstream>
 #include <iostream>
+#include <sstream>
 
 // Разбиение строки из файла на отдельные поля по символу-разделителю
 static std::vector<std::string> splitLineByDelimiter(const std::string& line, char delimiter) {
     std::vector<std::string> tokens;
     std::stringstream stream(line);
-    std::string part = EMPTY_STRING;
+    std::string part;
     while (std::getline(stream, part, delimiter)) {
         tokens.push_back(trimWhitespace(part));
     }
@@ -22,30 +22,30 @@ bool isFileExisting(const std::string& fileName) {
     return inputFile.good();
 }
 
-// Разбор одной строки файла учетных записей в структуру Account
+// Разбор одной строки файла учетных записей в объект Account
 static bool isAccountLineValid(const std::string& line, Account& account) {
     std::vector<std::string> parts = splitLineByDelimiter(line, FILE_DELIMITER);
     if (static_cast<int>(parts.size()) != ACCOUNT_FIELDS_COUNT) {
         return false;
     }
-    if (!isIntegerNumeric(parts[FIELD_IDX_TWO]) || !isIntegerNumeric(parts[FIELD_IDX_THREE])) {
+    int role = 0;
+    int status = 0;
+    if (!tryParseInt(parts[2], role) || !tryParseInt(parts[3], status)) {
         return false;
     }
-    account.login = parts[FIELD_IDX_ZERO];
-    account.password = parts[FIELD_IDX_ONE];
-    account.role = std::stoi(parts[FIELD_IDX_TWO]);
-    account.status = std::stoi(parts[FIELD_IDX_THREE]);
-    return isIntInRange(account.role, ROLE_USER, ROLE_ADMIN) &&
-           isIntInRange(account.status, STATUS_PENDING, STATUS_BLOCKED);
+    return account.setLogin(parts[0]) &&
+           account.setPassword(parts[1]) &&
+           account.setRole(role) &&
+           account.setStatus(status);
 }
 
-void loadAccountsFromFile(const std::string& fileName, std::vector<Account>& accounts) {
-    accounts.clear();
+std::vector<Account> loadAccountsFromFile(const std::string& fileName) {
+    std::vector<Account> accounts;
     if (!isFileExisting(fileName)) {
-        return;
+        return accounts;
     }
     std::ifstream inputFile(fileName);
-    std::string line = EMPTY_STRING;
+    std::string line;
     while (std::getline(inputFile, line)) {
         std::string cleaned = trimWhitespace(line);
         Account parsedAccount;
@@ -53,75 +53,70 @@ void loadAccountsFromFile(const std::string& fileName, std::vector<Account>& acc
             accounts.push_back(parsedAccount);
         }
     }
+    return accounts;
 }
 
 void saveAccountsToFile(const std::string& fileName, const std::vector<Account>& accounts) {
     std::ofstream outputFile(fileName);
     if (!outputFile.is_open()) {
-        std::cout << ERR_FILE_WRITE_FAILED << fileName << NEWLINE_STR;
+        std::cout << ERR_FILE_WRITE_FAILED << fileName << std::endl;
         return;
     }
-    for (size_t i = ZERO_INDEX; i < accounts.size(); ++i) {
-        outputFile << accounts[i].login << FILE_DELIMITER
-                   << accounts[i].password << FILE_DELIMITER
-                   << accounts[i].role << FILE_DELIMITER
-                   << accounts[i].status << NEWLINE_STR;
+    for (const auto& account : accounts) {
+        outputFile << account.getLogin() << FILE_DELIMITER
+                   << account.getPassword() << FILE_DELIMITER
+                   << account.getRole() << FILE_DELIMITER
+                   << account.getStatus() << std::endl;
     }
 }
 
 // Проверка и заполнение массивов зачетов и экзаменов студента из полей строки
 static bool isStudentMarksParsed(const std::vector<std::string>& parts, Student& student) {
-    for (int i = ZERO_INDEX; i < COUNT_OF_CREDITS; ++i) {
-        std::string token = parts[STUDENT_CREDITS_START_IDX + i];
-        if (!isIntegerNumeric(token)) {
-            return false;
-        }
-        student.credits[i] = std::stoi(token);
-        if (!isIntInRange(student.credits[i], CREDIT_FAILED, CREDIT_PASSED)) {
+    for (int i = 0; i < COUNT_OF_CREDITS; ++i) {
+        int credit = 0;
+        if (!tryParseInt(parts[STUDENT_CREDITS_START_IDX + i], credit) ||
+            !student.setCredit(i, credit)) {
             return false;
         }
     }
-    for (int j = ZERO_INDEX; j < COUNT_OF_EXAMS; ++j) {
-        std::string token = parts[STUDENT_EXAMS_START_IDX + j];
-        if (!isIntegerNumeric(token)) {
-            return false;
-        }
-        student.examGrades[j] = std::stoi(token);
-        if (!isIntInRange(student.examGrades[j], MIN_EXAM_GRADE, MAX_EXAM_GRADE)) {
+    for (int j = 0; j < COUNT_OF_EXAMS; ++j) {
+        int grade = 0;
+        if (!tryParseInt(parts[STUDENT_EXAMS_START_IDX + j], grade) ||
+            !student.setExamGrade(j, grade)) {
             return false;
         }
     }
     return true;
 }
 
-// Разбор одной строки файла данных в структуру Student
+// Разбор одной строки файла данных в объект Student
 static bool isStudentLineValid(const std::string& line, Student& student) {
     std::vector<std::string> parts = splitLineByDelimiter(line, FILE_DELIMITER);
     if (static_cast<int>(parts.size()) != STUDENT_TOTAL_FIELDS_COUNT) {
         return false;
     }
-    if (!isIntegerNumeric(parts[FIELD_IDX_TWO]) || !isIntegerNumeric(parts[STUDENT_PUBLIC_IDX])) {
+    int studyForm = 0;
+    int publicWork = 0;
+    if (!tryParseInt(parts[2], studyForm) || !tryParseInt(parts[STUDENT_PUBLIC_IDX], publicWork)) {
         return false;
     }
-    student.groupNumber = parts[FIELD_IDX_ZERO];
-    student.fullName = parts[FIELD_IDX_ONE];
-    student.studyForm = std::stoi(parts[FIELD_IDX_TWO]);
-    student.publicWork = std::stoi(parts[STUDENT_PUBLIC_IDX]);
-    if (!isIntInRange(student.studyForm, STUDY_FORM_PAID, STUDY_FORM_BUDGET) ||
-        !isIntInRange(student.publicWork, PUBLIC_WORK_NO, PUBLIC_WORK_YES)) {
+    if (!student.setGroupNumber(parts[0]) ||
+        !student.setFullName(parts[1]) ||
+        !student.setStudyForm(studyForm) ||
+        !student.setPublicWork(publicWork)) {
         return false;
     }
     return isStudentMarksParsed(parts, student);
 }
 
-void loadStudentsFromFile(const std::string& fileName, std::vector<Student>& students) {
-    students.clear();
+std::vector<Student> loadStudentsFromFile(const std::string& fileName) {
+    std::vector<Student> students;
     if (!isFileExisting(fileName)) {
-        std::cout << ERR_FILE_STUDENTS_NOT_FOUND << NEWLINE_STR;
-        return;
+        std::cout << ERR_FILE_STUDENTS_NOT_FOUND << std::endl;
+        return students;
     }
     std::ifstream inputFile(fileName);
-    std::string line = EMPTY_STRING;
+    std::string line;
     while (std::getline(inputFile, line)) {
         std::string cleaned = trimWhitespace(line);
         Student parsedStudent;
@@ -129,29 +124,30 @@ void loadStudentsFromFile(const std::string& fileName, std::vector<Student>& stu
             students.push_back(parsedStudent);
         }
     }
+    return students;
 }
 
-// Запись одной структуры Student в файловый поток
+// Запись одного объекта Student в файловый поток
 static void writeSingleStudentLine(std::ofstream& out, const Student& student) {
-    out << student.groupNumber << FILE_DELIMITER
-        << student.fullName << FILE_DELIMITER
-        << student.studyForm;
-    for (int i = ZERO_INDEX; i < COUNT_OF_CREDITS; ++i) {
-        out << FILE_DELIMITER << student.credits[i];
+    out << student.getGroupNumber() << FILE_DELIMITER
+        << student.getFullName() << FILE_DELIMITER
+        << student.getStudyForm();
+    for (int i = 0; i < COUNT_OF_CREDITS; ++i) {
+        out << FILE_DELIMITER << student.getCredit(i);
     }
-    for (int j = ZERO_INDEX; j < COUNT_OF_EXAMS; ++j) {
-        out << FILE_DELIMITER << student.examGrades[j];
+    for (int j = 0; j < COUNT_OF_EXAMS; ++j) {
+        out << FILE_DELIMITER << student.getExamGrade(j);
     }
-    out << FILE_DELIMITER << student.publicWork << NEWLINE_STR;
+    out << FILE_DELIMITER << student.getPublicWork() << std::endl;
 }
 
 void saveStudentsToFile(const std::string& fileName, const std::vector<Student>& students) {
     std::ofstream outputFile(fileName);
     if (!outputFile.is_open()) {
-        std::cout << ERR_FILE_WRITE_FAILED << fileName << NEWLINE_STR;
+        std::cout << ERR_FILE_WRITE_FAILED << fileName << std::endl;
         return;
     }
-    for (size_t i = ZERO_INDEX; i < students.size(); ++i) {
-        writeSingleStudentLine(outputFile, students[i]);
+    for (const auto& student : students) {
+        writeSingleStudentLine(outputFile, student);
     }
 }

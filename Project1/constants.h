@@ -9,15 +9,6 @@ const std::string FILE_OF_REPORT = "scholarship_report.txt";
 
 // ==================== СИМВОЛЫ ФОРМАТИРОВАНИЯ И РАЗДЕЛИТЕЛИ ====================
 const char FILE_DELIMITER = '|';
-const char TABLE_FILL_CHAR = '-';
-const char SPACE_CHAR = ' ';
-const std::string EMPTY_STRING = "";
-const std::string TABLE_COL_SEP = " | ";
-const std::string TABLE_LEFT_BORDER = "| ";
-const std::string TABLE_RIGHT_BORDER = " |";
-const std::string CREDIT_SEPARATOR = " ";
-const std::string GRADE_SEPARATOR = " ";
-const std::string NEWLINE_STR = "\n";
 
 // ==================== ЧИСЛОВЫЕ КОНСТАНТЫ ПРЕДМЕТНОЙ ОБЛАСТИ ====================
 const int COUNT_OF_CREDITS = 5;
@@ -36,7 +27,6 @@ const int CREDIT_PASSED = 1;
 const int PUBLIC_WORK_NO = 0;
 const int PUBLIC_WORK_YES = 1;
 
-const double ZERO_DOUBLE = 0.0;
 const double MIN_BASE_SCHOLARSHIP = 0.01;
 const double MAX_BASE_SCHOLARSHIP = 1000000.0;
 const double SCHOLARSHIP_CUTOFF_AVG = 5.0;
@@ -58,33 +48,16 @@ const std::string DEFAULT_ADMIN_LOGIN = "admin";
 const std::string DEFAULT_ADMIN_PASSWORD = "admin";
 
 // ==================== ПАРАМЕТРЫ ПАРСИНГА И ИНДЕКСАЦИИ ====================
-const int ZERO_INDEX = 0;
-const int FIRST_NUMBER = 1;
 const int NOT_FOUND_INDEX = -1;
 const int ACCOUNT_FIELDS_COUNT = 4;
 const int STUDENT_FIXED_FIELDS_COUNT = 4;
 const int STUDENT_TOTAL_FIELDS_COUNT = 13;
 
-const int FIELD_IDX_ZERO = 0;
-const int FIELD_IDX_ONE = 1;
-const int FIELD_IDX_TWO = 2;
-const int FIELD_IDX_THREE = 3;
 const int STUDENT_CREDITS_START_IDX = 3;
 const int STUDENT_EXAMS_START_IDX = 8;
 const int STUDENT_PUBLIC_IDX = 12;
 
-const int CONFIRM_NO = 0;
-const int CONFIRM_YES = 1;
 const int FLOAT_PRECISION = 2;
-
-// ==================== КОДЫ ПУНКТОВ МЕНЮ ====================
-const int MENU_EXIT = 0;
-const int MENU_ITEM_ONE = 1;
-const int MENU_ITEM_TWO = 2;
-const int MENU_ITEM_THREE = 3;
-const int MENU_ITEM_FOUR = 4;
-const int MENU_ITEM_FIVE = 5;
-const int MENU_ITEM_SIX = 6;
 
 // ==================== ШИРИНЫ СТОЛБЦОВ ТАБЛИЦ ====================
 const int WIDTH_NUM = 3;
@@ -240,6 +213,7 @@ const std::string MENU_SORT_TEXT =
 // ==================== ПОДСКАЗКИ ВВОДА ====================
 const std::string PROMPT_MENU_CHOICE = "Выберите пункт меню: ";
 const std::string PROMPT_LOGIN = "Введите логин: ";
+const std::string PROMPT_LOGIN_CANCELABLE = "Введите логин (0 или пустая строка - отмена): ";
 const std::string PROMPT_PASSWORD = "Введите пароль: ";
 const std::string PROMPT_NEW_PASSWORD = "Введите новый пароль: ";
 const std::string PROMPT_ROLE = "Введите роль (1 - администратор, 0 - пользователь): ";
@@ -337,4 +311,18 @@ const std::string ERR_NOTHING_FOUND =
     "\n[РЕЗУЛЬТАТ ПОИСКА] По заданному критерию ничего не найдено.";
 const std::string ERR_INDEX_OUT_OF_BOUNDS =
     "[ОШИБКА] Номер записи выходит за пределы списка!";
+const std::string ERR_ROLE_OUT_OF_RANGE =
+    "[ОШИБКА] Роль должна быть 0 (пользователь) или 1 (администратор)!";
+const std::string ERR_STATUS_OUT_OF_RANGE =
+    "[ОШИБКА] Статус должен быть от 0 до 2!";
+const std::string ERR_STUDY_FORM_OUT_OF_RANGE =
+    "[ОШИБКА] Форма обучения должна быть 0 (платная) или 1 (бюджетная)!";
+const std::string ERR_CREDIT_OUT_OF_RANGE =
+    "[ОШИБКА] Зачет должен быть 0 (незачет) или 1 (зачет)!";
+const std::string ERR_EXAM_GRADE_OUT_OF_RANGE =
+    "[ОШИБКА] Оценка за экзамен должна быть от 1 до 10!";
+const std::string ERR_PUBLIC_WORK_OUT_OF_RANGE =
+    "[ОШИБКА] Признак общественной работы должен быть 0 или 1!";
+const std::string ERR_INDEX_OUT_OF_RANGE =
+    "[ОШИБКА] Индекс элемента выходит за допустимые пределы!";
 

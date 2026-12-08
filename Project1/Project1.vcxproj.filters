@@ -30,6 +30,9 @@
     <ClCompile Include="menus.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="structures.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
     <ClCompile Include="students_editor.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
